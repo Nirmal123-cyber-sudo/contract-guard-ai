@@ -7,9 +7,10 @@ def test_empty_contract_raises_error():
 
 def test_missing_api_key_raises_error():
     with pytest.raises(ValueError):
-        analyze_contract("Sample valid contract clause.", "Startup Founder / Client", api_key="", demo_mode=False)
+        analyze_contract("Valid clause text.", "Startup Founder", api_key="", demo_mode=False)
 
-def test_demo_mode_returns_risk_report():
+def test_demo_mode_returns_structured_dict():
     result = analyze_contract("Sample risky clause.", "Freelancer / Agency", demo_mode=True)
-    assert "Overall Risk Score" in result
-    assert "Safe Clause Rewrites" in result
+    assert result["risk_score"] == 86
+    assert len(result["red_flags"]) >= 3
+    assert "negotiation_email" in result
