@@ -1,4 +1,4 @@
-```python
+
 import pandas as pd
 import streamlit as st
 from analyzer import SAMPLE_CONTRACTS, analyze_contract, extract_text_from_pdf

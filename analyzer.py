@@ -184,4 +184,4 @@ def analyze_contract(contract_text: str, user_role: str, jurisdiction: str = "In
         messages=[{"role": "user", "content": prompt}],
         temperature=0.2
     )
-    return json.loads(response.choices[0].message.content)
+    return json.loads(response.choices[0].message.content)ss

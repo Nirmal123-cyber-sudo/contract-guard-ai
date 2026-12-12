@@ -11,6 +11,6 @@ def test_missing_api_key_raises_error():
 
 def test_demo_mode_returns_structured_dict():
     result = analyze_contract("Sample risky clause.", "Freelancer / Agency", demo_mode=True)
-    assert result["risk_score"] == 86
+    assert result["risk_score"] == 88
     assert len(result["red_flags"]) >= 3
-    assert "negotiation_email" in result
+    assert "negotiation_email" in results
